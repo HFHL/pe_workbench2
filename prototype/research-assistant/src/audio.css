@@ -1,0 +1,114 @@
+.transport {
+  position: relative;
+}
+.wave {
+  width: 100%;
+  height: clamp(62px, 10vh, 106px);
+  margin-top: 4px;
+}
+.wave > div {
+  transform-origin: left center;
+}
+.times {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  letter-spacing: 0.1px;
+  color: var(--dim);
+  margin-top: 7px;
+}
+.times time:first-child {
+  color: var(--peach);
+}
+.controls,
+.playback {
+  display: flex;
+  align-items: center;
+}
+.controls {
+  justify-content: space-between;
+  margin-top: clamp(6px, 1.4vh, 24px);
+}
+.playback {
+  gap: clamp(19px, 2.3vw, 40px);
+}
+.playback button,
+.volume,
+.speed .pop-trigger {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.primary {
+  color: var(--on-accent);
+  background: var(--peach);
+  font-weight: 550;
+}
+.primary:not(:disabled):hover {
+  background: var(--peach-soft);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 5px var(--tint);
+}
+.playback .play {
+  width: clamp(58px, 7.5vh, 76px);
+  height: clamp(58px, 7.5vh, 76px);
+}
+.playback .play[aria-label='播放'] svg,
+.playback .play[aria-label='重新播放'] svg {
+  transform: translateX(1px);
+}
+.volume,
+.speed {
+  color: var(--sub);
+}
+.speed {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 15px;
+}
+.speed .pop-content {
+  top: auto;
+  bottom: 100%;
+  left: 0;
+  min-width: 110px;
+}
+.volume svg.tabler-icon[width='24'] {
+  width: 22px;
+  height: 22px;
+}
+.transcript {
+  --captions: clamp(19px, 1.58vw, 26px);
+  display: grid;
+  grid-template-rows: 3em calc(var(--captions) * 3.28) 3em;
+  gap: clamp(9px, 1.4vh, 19px);
+  align-items: center;
+  font-size: clamp(14px, 1.15vw, 17px);
+}
+.line {
+  display: block;
+  text-align: left;
+  text-wrap: balance;
+  width: 100%;
+  color: var(--dim);
+  line-height: 1.6;
+  padding: 0 4px 0 19px;
+}
+.line:not(:disabled):hover {
+  color: var(--ink);
+}
+.line.current {
+  padding-left: 16px;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: var(--captions);
+  border-left: 3px solid var(--peach);
+  animation: appear 0.19s ease-out;
+  letter-spacing: 0.05px;
+}
+@keyframes appear {
+  from {
+    opacity: 0.92;
+    transform: translateY(2px);
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "research-assistant",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/prepare-sites-build.mjs",
+    "preview": "vite preview",
+    "test:sites": "node --test tests/sites-worker.test.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 tests/*.browser.mjs"
+  },
+  "dependencies": {
+    "@extend-ai/react-xlsx": "0.27.1",
+    "@iconify-icons/solar": "^1.2.4",
+    "@iconify/react": "^6.0.2",
+    "@tabler/icons-react": "^3.58.0",
+    "@vitejs/plugin-react": "5.0.4",
+    "docx": "^9.5.1",
+    "docx-preview": "0.4.1",
+    "echarts": "^6.0.0",
+    "exceljs": "4.4.0",
+    "fflate": "^0.8.2",
+    "papaparse": "5.5.3",
+    "pdfjs-dist": "^5.4.624",
+    "pptxgenjs": "^4.0.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "ssf": "0.11.2",
+    "vite": "6.4.6",
+    "wavesurfer.js": "^7.12.12"
+  },
+  "devDependencies": {
+    "@types/papaparse": "5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "1.61.1",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  }
+}

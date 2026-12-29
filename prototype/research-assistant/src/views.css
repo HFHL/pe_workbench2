@@ -1,0 +1,358 @@
+.wrap.list-view {
+  max-width: 925px;
+  min-height: calc(100dvh - var(--header) - 1px);
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(24px, 4vh, 42px);
+  padding-bottom: 15px;
+}
+.headline,
+.filter-bar,
+.segmented,
+.field-search,
+.list-row {
+  display: flex;
+  align-items: center;
+}
+.headline,
+.filter-bar {
+  justify-content: space-between;
+  gap: 18px;
+}
+.headline h1 {
+  margin: 7px 0 0;
+  font-size: 24px;
+}
+.headline .primary {
+  align-self: flex-end;
+}
+.filter-bar {
+  margin: 25px 0 11px;
+}
+.segmented {
+  gap: 9px;
+}
+.segmented button,
+.format-row button {
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--dim);
+  padding: 7px 14px;
+  border: 1px solid transparent;
+}
+.segmented button[aria-pressed='true'],
+.format-row button[aria-pressed='true'] {
+  color: var(--peach);
+  border-color: var(--tint-line);
+  background: var(--tint);
+}
+.field-search {
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--dim);
+  gap: 7px;
+  padding: 7px 2px;
+  font-size: 13px;
+}
+.field-search:focus-within {
+  border-color: var(--peach);
+}
+.field-search input {
+  border: none;
+  background: transparent;
+  width: 190px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.list-row {
+  gap: 16px;
+  text-align: left;
+  padding: 16px 7px 16px 0;
+  width: 100%;
+  border-bottom: 1px solid var(--rule);
+  justify-content: flex-start;
+}
+.list-row > svg:first-child {
+  color: var(--dim);
+  width: 19px;
+  height: 19px;
+}
+.list-row > svg:last-child {
+  color: var(--dim);
+}
+.list-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.list-row h3 {
+  font-size: 15px;
+}
+.list-row p,
+.list-row > span {
+  font-size: 13px;
+  color: var(--dim);
+}
+.list-row p {
+  margin-top: 5px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.list-row > span {
+  min-width: 92px;
+  text-align: right;
+}
+.list-row .status-label {
+  color: var(--sub);
+  min-width: 145px;
+}
+.list-row progress {
+  margin-top: 14px;
+  max-width: 300px;
+}
+.empty-text {
+  font-size: 15px;
+  color: var(--dim);
+  padding: 30px 0;
+}
+.bottom-dock {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  background: var(--bg);
+  padding: 19px 0 6px;
+}
+.lede {
+  margin-top: 16px;
+  color: var(--dim);
+  font-size: 15px;
+}
+.list-view > section {
+  margin: 28px 0 14px;
+}
+.list-view > section h2,
+.memory-layout h2 {
+  font-size: 17px;
+}
+.tracking-page .list-row .status-label {
+  min-width: 92px;
+}
+.memory-layout {
+  margin: 38px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(35px, 6vw, 100px);
+}
+.memory-form,
+.standard-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.memory-project {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+.memory-project > button {
+  font-size: 17px;
+  font-weight: 540;
+}
+.memory-project p {
+  margin-top: 12px;
+  white-space: pre-line;
+  color: var(--sub);
+  line-height: 1.7;
+  font-size: 15px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.memory-layout .inline-links {
+  margin-top: 10px;
+}
+.memory-search {
+  margin: 15px 0 0;
+}
+@media (max-width: 735px) {
+  .memory-layout {
+    grid-template-columns: 1fr;
+  }
+  .filter-bar {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    margin-top: 24px;
+  }
+  .list-row {
+    gap: 12px;
+    padding-block: 18px;
+  }
+  .list-row .detail {
+    display: none;
+  }
+  .list-row > span,
+  .list-row .status-label,
+  .tracking-page .list-row .status-label {
+    font-size: 12px;
+    min-width: 0;
+  }
+  .list-row h3 {
+    font-size: 16px;
+  }
+  .list-row p {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .list-row > svg:first-child {
+    width: 19px;
+    height: 19px;
+  }
+  .field-search,
+  .field-search input {
+    width: 100%;
+  }
+  .headline .primary {
+    padding: 9px 13px;
+  }
+  .bottom-dock {
+    padding: 12px 0 6px;
+  }
+  .wrap.list-view {
+    padding-top: 29px;
+    padding-bottom: 5px;
+  }
+  .list-view > section {
+    margin-block: 28px 12px;
+  }
+  .lede {
+    font-size: 13px;
+  }
+}
+
+.headline p {
+  color: var(--dim);
+  font-size: 13px;
+  margin-top: 8px;
+}
+.list-view .inbox-item {
+  margin: 15px 0 0;
+  border-bottom: 1px solid var(--rule);
+  padding: 2px 0 15px;
+}
+.inbox-link {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  align-items: flex-start;
+  gap: 13px;
+}
+.inbox-link > svg:first-child {
+  color: var(--peach);
+  margin-top: 2px;
+}
+.inbox-link > svg:last-child {
+  color: var(--soft);
+  margin-top: 8px;
+}
+.inbox-link > div {
+  flex: 1;
+  min-width: 0;
+}
+.inbox-link span {
+  font-size: 13px;
+  color: var(--dim);
+}
+.inbox-link h3 {
+  margin: 7px 0 4px;
+  font-size: 16px;
+}
+.inbox-link p {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.inbox-actions {
+  margin: 9px 0 0 32px;
+  display: flex;
+  gap: 9px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.inbox-actions .outline,
+.inbox-actions .text-link {
+  font-size: 13px;
+  min-height: 32px;
+}
+.clear-inbox {
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 0;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.clear-inbox svg {
+  color: var(--ok);
+}
+.bottom-dock .composer {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 11px;
+}
+.bottom-dock .composer textarea {
+  flex: 1;
+  min-height: 28px;
+  padding-top: 3px;
+}
+.bottom-dock .composer-tools {
+  margin-top: 0;
+  flex: none;
+}
+.bottom-dock .composer .extras .pop-content {
+  right: 0;
+  left: auto;
+}
+.bottom-dock .composer-tools .spacer {
+  display: none;
+}
+.list-view .notify {
+  display: inline-block;
+  margin-left: 9px;
+}
+@media (max-width: 600px) {
+  .inbox-actions {
+    margin-left: 0;
+    gap: 7px;
+  }
+  .inbox-actions .outline {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .list-row {
+    gap: 10px;
+  }
+  .list-row > span,
+  .list-row .status-label {
+    max-width: 28%;
+  }
+  .inbox-link p {
+    font-size: 13px;
+  }
+  .inbox-link h3 {
+    font-size: 15px;
+  }
+  .segmented {
+    gap: 1px;
+  }
+  .segmented button {
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 520px) {
+  .bottom-dock {
+    position: relative;
+  }
+}
